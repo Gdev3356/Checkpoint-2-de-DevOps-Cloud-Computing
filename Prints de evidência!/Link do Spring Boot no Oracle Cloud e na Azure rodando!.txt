@@ -1,0 +1,2 @@
+Oracle Cloud: http://137.131.168.119:8080/produtos
+Azure: http://102.37.147.237:8080/produtos

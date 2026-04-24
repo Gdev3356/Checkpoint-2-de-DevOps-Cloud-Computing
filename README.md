@@ -6,7 +6,7 @@ Neste Checkpoint, foi criado uma instância Ubuntu 20.04 na Oracle Cloud Infrast
 
 **Principais características do projeto**
 
-Provisionamento Cloud: Instância configurada com regras de ingresso (Ingress Rules) no Security List da OCI, permitindo tráfego externo via protocolo TCP na porta 8080.
+Instância configurada com regras de ingresso (Ingress Rules) no Security List da OCI e da Azure, permitindo tráfego externo via protocolo TCP na porta 8080.
 
 É realizado a utilização do Docker para isolamento e execução dos serviços.
 
@@ -16,4 +16,5 @@ Aplicação Backend Web API desenvolvida em Java/Spring Boot, conteinerizada e c
 
 A aplicação está disponível publicamente através do IP da instância na porta 8080.
 
-Link: http://137.131.168.119:8080/produtos
+Link da VM Oracle: http://137.131.168.119:8080/produtos
+Link da VM Azure: http://102.37.147.237:8080/produtos
