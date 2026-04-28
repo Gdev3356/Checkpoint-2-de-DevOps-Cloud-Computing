@@ -34,7 +34,7 @@ docker build -t cp2_projeto .
 
 **Rode o container**
 
-docker run --name app-cp2 \
+docker run --name cp2_projeto \
 
 --network fiap_network \
 
