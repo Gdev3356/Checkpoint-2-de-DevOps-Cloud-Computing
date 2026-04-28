@@ -1,21 +1,27 @@
-# ---- Stage 1: Build ----
-FROM maven:3.9.6-eclipse-temurin-21 AS build
+# Build
+FROM maven:3.9-eclipse-temurin-21 AS builder
 WORKDIR /app
 
-# Copia o pom.xml e baixa dependências primeiro (cache eficiente)
 COPY pom.xml .
-RUN mvn dependency:go-offline -B
+RUN mvn dependency:go-offline
 
-# Copia o restante do código e gera o .jar
 COPY src ./src
-RUN mvn package -DskipTests -B
+RUN mvn clean package -DskipTests
 
-# ---- Stage 2: Run ----
+# Run
 FROM eclipse-temurin:21-jre
 WORKDIR /app
 
-COPY --from=build /app/target/*.jar app.jar
+COPY --from=builder /app/target/*.jar app.jar
 
+# Configurações de conexão baseadas no seu application.properties
+# O host "mysql-db" deve ser o nome do container do banco na rede Docker
+ENV SPRING_DATASOURCE_URL=jdbc:mysql://mysql-db:3306/db_check?useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=UTC
+ENV SPRING_DATASOURCE_USERNAME=user_app
+ENV SPRING_DATASOURCE_PASSWORD=@Fiap2tds2026
+
+# Expõe a porta padrão da aplicação
 EXPOSE 8080
 
+# Comando para iniciar a aplicação
 ENTRYPOINT ["java", "-jar", "app.jar"]

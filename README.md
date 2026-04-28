@@ -4,6 +4,50 @@
 
 Neste Checkpoint, foi criado uma instância Ubuntu 20.04 na Oracle Cloud Infrastructure (OCI), utilizando os recursos do nível Always Free. A infraestrutura foi configurada para suportar uma arquitetura de microsserviços conteinerizada.
 
+**Crie uma rede**
+
+docker network create fiap_network
+
+
+
+**Build da imagem**
+
+docker run --name mysql-db \
+
+--network fiap_network \
+
+-e MYSQL_DATABASE=db_check \
+
+-e MYSQL_USER=user_app \
+
+-e MYSQL_PASSWORD=@Fiap2tds2026 \
+
+-e MYSQL_ROOT_PASSWORD=UmaSenhaMuitoForte123! \
+
+-d mysql:8.0
+
+**Suba o MySQL**
+
+docker build -t cp2_projeto .
+
+
+
+**Rode o container**
+
+docker run --name app-cp2 \
+
+--network fiap_network \
+
+-p 8080:8080 \
+
+-d cp2_projeto
+
+(Se por algum acaso o Firewall ainda lhe bloquear lembre-se de liberar essa porta)
+
+
+
+sudo ufw allow 8080/tcp
+
 **Principais características do projeto**
 
 Instância configurada com regras de ingresso (Ingress Rules) no Security List da OCI e da Azure, permitindo tráfego externo via protocolo TCP na porta 8080.
