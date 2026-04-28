@@ -4,11 +4,19 @@
 
 Neste Checkpoint, foi criado uma instância Ubuntu 20.04 na Oracle Cloud Infrastructure (OCI), utilizando os recursos do nível Always Free. A infraestrutura foi configurada para suportar uma arquitetura de microsserviços conteinerizada.
 
+**Verifique se sua VM ou máquina local já possui o Docker instalado**
+
+docker --version
+
+**Caso nada retornar faça o comando**
+
+sudo apt update && sudo apt install docker.io -y
+
+Após isso podemos começar o processo para se recriar a API em sua própria máquina.
+
 **Crie uma rede**
 
 docker network create fiap_network
-
-
 
 **Build da imagem**
 
